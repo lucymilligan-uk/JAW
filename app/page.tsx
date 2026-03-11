@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SEAT_OPTIONS, WL_PRICE, BR_PRICE } from '@/types'
 
 export default function Home() {
   return (
@@ -46,7 +47,7 @@ export default function Home() {
           GET STARTED
         </Link>
         <p className="font-body text-jaaq-grey text-sm mt-4">
-          Takes 2 minutes. We'll have you set up within 2 working days.
+          From £2.50 per person per month. Minimum 200 people. Set up within 2 working days.
         </p>
       </section>
 
@@ -89,30 +90,113 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Two ways to get started */}
+      <section className="border-t border-[#1a1a1a] py-16 px-8">
+        <div className="max-w-3xl mx-auto">
+          <p className="heading text-[13px] text-jaaq-grey tracking-[4px] text-center mb-2">
+            TWO WAYS TO GET STARTED
+          </p>
+          <p className="font-body text-jaaq-grey text-sm text-center mb-10">
+            Minimum 200 people. No setup fees. Cancel any time.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            {/* White-label */}
+            <div className="border border-[#2a2a2a] p-7 flex flex-col gap-5">
+              <div>
+                <p className="heading text-[11px] text-jaaq-grey tracking-[3px] mb-2">SHARED INSTANCE</p>
+                <h3 className="heading text-[28px] text-jaaq-white leading-tight mb-1">
+                  £{WL_PRICE.toFixed(2)}
+                  <span className="heading text-[14px] text-jaaq-grey"> / person / mo</span>
+                </h3>
+                <p className="font-body text-jaaq-grey text-sm">
+                  Cost-effective access for your whole workforce, on the JAAQ at Work platform.
+                </p>
+              </div>
+              <ul className="flex flex-col gap-2 flex-1">
+                {[
+                  'Full JAAQ at Work content library',
+                  'Employee access via work email',
+                  'Usage reporting provided by JAAQ',
+                ].map(f => (
+                  <li key={f} className="font-body text-jaaq-platinum text-sm flex items-start gap-2">
+                    <span className="text-jaaq-red mt-0.5 shrink-0">✓</span> {f}
+                  </li>
+                ))}
+                {['Custom branding', 'Dedicated analytics dashboard'].map(f => (
+                  <li key={f} className="font-body text-[#333] text-sm flex items-start gap-2 line-through">
+                    <span className="shrink-0">✗</span> {f}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/get-started"
+                className="font-body border border-[#2a2a2a] text-jaaq-platinum text-sm px-5 py-3 text-center hover:border-jaaq-grey transition-colors"
+              >
+                Get started
+              </Link>
+            </div>
+
+            {/* Branded */}
+            <div className="border border-jaaq-red p-7 flex flex-col gap-5 relative">
+              <div className="absolute top-0 right-0 bg-jaaq-red px-3 py-1">
+                <span className="heading text-jaaq-white" style={{ fontSize: '9px', letterSpacing: '2px' }}>
+                  RECOMMENDED
+                </span>
+              </div>
+              <div>
+                <p className="heading text-[11px] text-jaaq-red tracking-[3px] mb-2">YOUR OWN INSTANCE</p>
+                <h3 className="heading text-[28px] text-jaaq-white leading-tight mb-1">
+                  £{BR_PRICE.toFixed(2)}
+                  <span className="heading text-[14px] text-jaaq-grey"> / person / mo</span>
+                </h3>
+                <p className="font-body text-jaaq-grey text-sm">
+                  A dedicated, fully branded JAAQ at Work — your logo, your colours, your analytics.
+                </p>
+              </div>
+              <ul className="flex flex-col gap-2 flex-1">
+                {[
+                  'Full JAAQ at Work content library',
+                  'Employee access via work email',
+                  'Custom logo & brand colours',
+                  'Dedicated branded instance',
+                  'Your own analytics dashboard',
+                ].map(f => (
+                  <li key={f} className="font-body text-jaaq-platinum text-sm flex items-start gap-2">
+                    <span className="text-jaaq-red mt-0.5 shrink-0">✓</span> {f}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/get-started"
+                className="heading text-[14px] tracking-widest px-5 py-3 bg-jaaq-red text-jaaq-white text-center hover:bg-red-700 transition-colors"
+              >
+                GET STARTED →
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* Pricing callout */}
       <section className="border-t border-[#1a1a1a] py-16 px-8">
         <div className="max-w-3xl mx-auto text-center">
           <p className="heading text-[13px] text-jaaq-grey tracking-[4px] mb-4">PRICING</p>
           <h2 className="heading text-[40px] text-jaaq-white mb-4">
-            £2 PER PERSON,{' '}
+            FROM £2.50 PER PERSON,{' '}
             <span className="text-jaaq-red">PER MONTH.</span>
           </h2>
           <p className="font-body text-jaaq-grey text-base max-w-md mx-auto">
-            Simple, flat pricing. No setup fees, no minimums, no hidden costs. Pay monthly,
-            cancel any time.
+            Minimum 200 people. No setup fees, no hidden costs. Pay monthly, cancel any time.
           </p>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-2 mt-8 max-w-lg mx-auto">
-            {[
-              { seats: '10', price: '£20' },
-              { seats: '25', price: '£50' },
-              { seats: '50', price: '£100' },
-              { seats: '100', price: '£200' },
-              { seats: '250', price: '£500' },
-              { seats: '500+', price: 'POA' },
-            ].map(p => (
-              <div key={p.seats} className="border border-[#2a2a2a] p-3 text-center">
-                <div className="heading text-[16px] text-jaaq-white">{p.seats}</div>
-                <div className="font-body text-jaaq-red text-xs mt-1">{p.price}/mo</div>
+            {SEAT_OPTIONS.map(s => (
+              <div key={s.value} className="border border-[#2a2a2a] p-3 text-center">
+                <div className="heading text-[14px] text-jaaq-white">{s.label}</div>
+                <div className="font-body text-jaaq-red text-xs mt-1">
+                  {s.count ? `£${(s.count * WL_PRICE).toLocaleString()}/mo` : 'POA'}
+                </div>
               </div>
             ))}
           </div>

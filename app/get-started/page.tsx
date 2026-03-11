@@ -15,9 +15,9 @@ const INITIAL: OnboardingForm = {
   role: '',
   seats: '',
   bupa: '',
+  tier: '',
   logo: null,
   primaryColor: '#E50F38',
-  secondaryColor: '#0D0D0E',
   payNow: null,
 }
 
@@ -45,9 +45,9 @@ export default function GetStarted() {
   }
 
   const canNext0 = !!(form.name && form.email && form.company)
-  const canNext1 = !!(form.seats && form.bupa)
-  // 500+ seats can't pay online, so payNow stays null — still valid to submit
-  const canSubmit = form.payNow !== null || form.seats === '500+'
+  const canNext1 = !!(form.seats && form.bupa && form.tier)
+  // 2000+ seats route to quote flow, so payNow stays null — still valid to submit
+  const canSubmit = form.payNow !== null || form.seats === '2000+'
 
   return (
     <div className="min-h-screen bg-jaaq-black">
@@ -98,7 +98,7 @@ export default function GetStarted() {
               onClick={handleSubmit}
               className="heading text-[16px] tracking-widest px-8 py-4 disabled:bg-[#1a1a1a] disabled:text-jaaq-grey disabled:cursor-not-allowed bg-jaaq-red text-jaaq-white cursor-pointer transition-colors hover:bg-red-700"
             >
-              {loading ? 'SUBMITTING...' : form.payNow ? 'PAY & GET STARTED →' : 'SUBMIT →'}
+              {loading ? 'SUBMITTING...' : form.payNow ? 'PAY & GET STARTED →' : form.seats === '2000+' ? 'REQUEST A QUOTE →' : 'SUBMIT →'}
             </button>
           )}
         </div>

@@ -14,7 +14,6 @@ export async function POST(req: NextRequest) {
       seats,
       bupa,
       primaryColor,
-      secondaryColor,
       logoUrl,
       payNow,
     } = body
@@ -37,7 +36,6 @@ export async function POST(req: NextRequest) {
         seats,
         bupa,
         primary_color: primaryColor || null,
-        secondary_color: secondaryColor || null,
         logo_url: logoUrl ?? null,
         pay_now: payNow ?? false,
         monthly_cost,
@@ -52,10 +50,10 @@ export async function POST(req: NextRequest) {
     }
 
     // Fire emails non-blocking — don't fail the registration if email fails
-    Promise.allSettled([
+    void Promise.allSettled([
       sendConfirmationEmail({ name, email, company, seats, payNow: payNow ?? false }),
       sendInternalAlert({ name, email, company, seats, bupa, payNow: payNow ?? false }),
-    ]).catch(err => console.error('Email send error:', err))
+    ])
 
     return NextResponse.json({ success: true, id: data.id })
   } catch (err) {

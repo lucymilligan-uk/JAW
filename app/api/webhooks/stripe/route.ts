@@ -4,7 +4,8 @@ import { supabaseAdmin } from '@/lib/supabase'
 import { sendConfirmationEmail } from '@/lib/resend'
 import Stripe from 'stripe'
 
-// Must disable body parsing so Stripe can verify the raw signature
+// Force Node.js runtime — required for stripe.webhooks.constructEvent
+// (Edge runtime doesn't support the Node crypto module Stripe needs)
 export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {

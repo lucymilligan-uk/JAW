@@ -1,3 +1,5 @@
+export type Tier = 'white-label' | 'branded' | ''
+
 export interface OnboardingForm {
   // Step 1
   name: string
@@ -7,10 +9,10 @@ export interface OnboardingForm {
   // Step 2
   seats: string
   bupa: string
+  tier: Tier
   // Step 3
   logo: File | null
   primaryColor: string
-  secondaryColor: string
   payNow: boolean | null
 }
 
@@ -27,13 +29,17 @@ export interface Registration extends Omit<OnboardingForm, 'logo'> {
   status: 'pending' | 'active' | 'payment_pending'
 }
 
+// Per-head monthly prices
+export const WL_PRICE = 2.5
+export const BR_PRICE = 3.5
+
 export const SEAT_OPTIONS = [
-  { value: '10',   label: '10 people',   price: 20  },
-  { value: '25',   label: '25 people',   price: 50  },
-  { value: '50',   label: '50 people',   price: 100 },
-  { value: '100',  label: '100 people',  price: 200 },
-  { value: '250',  label: '250 people',  price: 500 },
-  { value: '500+', label: '500+ people', price: null },
+  { value: '200',   label: '200 people',    count: 200  },
+  { value: '300',   label: '300 people',    count: 300  },
+  { value: '500',   label: '500 people',    count: 500  },
+  { value: '1000',  label: '1,000 people',  count: 1000 },
+  { value: '2000',  label: '2,000 people',  count: 2000 },
+  { value: '2000+', label: '2,000+ people', count: null },
 ] as const
 
 export const BUPA_OPTIONS = [

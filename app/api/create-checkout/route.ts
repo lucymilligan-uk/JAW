@@ -31,7 +31,6 @@ export async function POST(req: NextRequest) {
             product_data: {
               name: `JAAQ at Work — ${seats} people`,
               description: `Mental health support for ${company}`,
-              metadata: { registrationId },
             },
             unit_amount: seatOption.price * 100, // pence
             recurring: { interval: 'month' },
@@ -40,7 +39,7 @@ export async function POST(req: NextRequest) {
         },
       ],
       metadata: { registrationId },
-      success_url: `${baseUrl}/success?session_id={CHECKOUT_SESSION_ID}&name=${encodeURIComponent('')}&company=${encodeURIComponent(company)}&payNow=true`,
+      success_url: `${baseUrl}/success?company=${encodeURIComponent(company)}&payNow=true`,
       cancel_url: `${baseUrl}/get-started`,
       allow_promotion_codes: true,
     })

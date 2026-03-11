@@ -42,8 +42,8 @@ export default function SuccessContent() {
           'We set up your branded JAAQ at Work',
           'You get a link to share with your team',
           "Employees sign up with their work email — that's it",
-        ].map((t, i) => (
-          <div key={i} className="flex gap-2.5 mb-2">
+        ].map(t => (
+          <div key={t} className="flex gap-2.5 mb-2">
             <span className="text-jaaq-red text-sm shrink-0">→</span>
             <p className="font-body text-jaaq-platinum text-sm">{t}</p>
           </div>
